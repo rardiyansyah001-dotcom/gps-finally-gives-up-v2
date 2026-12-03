@@ -12,6 +12,10 @@ LINE = "You have reached your destination. It is a field. Goodbye."
 
 
 def main() -> None:
+    # The gate requires 1-200 UTF-8 characters: fail loudly here instead
+    # of writing a line the scorer would refuse.
+    if not 1 <= len(LINE) <= 200:
+        raise ValueError("entry line must be 1-200 characters")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     entry = out_dir / "entry.txt"
